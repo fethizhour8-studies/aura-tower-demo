@@ -1,0 +1,183 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f8fbff;
+  background: #050616;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #050616; }
+body { overscroll-behavior: none; }
+button, canvas { -webkit-tap-highlight-color: transparent; }
+
+#app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(108, 61, 255, .16), transparent 42%),
+    linear-gradient(180deg, #0a0823, #040512 70%);
+}
+
+#gameCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+  touch-action: none;
+}
+
+#gameCanvas:focus-visible {
+  box-shadow: inset 0 0 0 3px rgba(106, 238, 255, .75);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .24s ease, visibility .24s ease;
+}
+
+.screen.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#loadingScreen {
+  background: radial-gradient(circle at center, rgba(108, 61, 255, .12), rgba(4, 5, 18, .94));
+  align-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+#loadingScreen h1 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 42px);
+  letter-spacing: -.03em;
+}
+
+.loading-mark { display: flex; gap: 8px; justify-content: center; margin-bottom: 10px; }
+.loading-mark span {
+  width: 13px; height: 13px; border-radius: 4px;
+  background: #7c5cff;
+  box-shadow: 0 0 22px currentColor;
+  animation: charge 1s infinite ease-in-out;
+}
+.loading-mark span:nth-child(2) { background: #4fe9d2; animation-delay: .12s; }
+.loading-mark span:nth-child(3) { background: #ff62c6; animation-delay: .24s; }
+@keyframes charge { 0%,100%{transform:translateY(0) scale(.9);opacity:.45}50%{transform:translateY(-11px) scale(1.1);opacity:1} }
+
+.panel {
+  position: relative;
+  width: min(92vw, 460px);
+  border: 1px solid rgba(255,255,255,.11);
+  background: linear-gradient(180deg, rgba(13, 15, 43, .78), rgba(7, 8, 26, .86));
+  box-shadow: 0 24px 90px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter: blur(18px);
+  border-radius: 28px;
+  padding: 30px;
+  text-align: center;
+}
+
+.hero-panel { margin-top: min(8vh, 60px); }
+.title-glow {
+  position: absolute; width: 72%; height: 160px; left: 14%; top: 44px;
+  background: radial-gradient(ellipse, rgba(118, 72, 255, .31), transparent 67%);
+  filter: blur(18px); pointer-events: none;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #7df7de;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .18em;
+}
+
+.game-title {
+  position: relative;
+  margin: 0;
+  font-size: clamp(64px, 11vw, 98px);
+  line-height: .77;
+  letter-spacing: -.07em;
+  font-weight: 1000;
+  color: white;
+  text-shadow: 0 0 30px rgba(128, 87, 255, .28);
+}
+.game-title span {
+  color: #8c6cff;
+  text-shadow: 0 0 28px rgba(125, 87, 255, .45);
+}
+
+.tagline { margin: 24px auto 20px; max-width: 340px; color: #cbd1e7; line-height: 1.45; font-size: 15px; }
+
+.best-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0;
+}
+.best-row > div, .result-grid > div {
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 16px;
+  padding: 12px;
+  background: rgba(255,255,255,.035);
+}
+.best-row span, .result-grid span {
+  display: block; color: #939bbd; font-size: 10px; font-weight: 900; letter-spacing: .12em;
+}
+.best-row strong { display: block; margin-top: 4px; font-size: 22px; }
+
+.primary-button {
+  width: 100%; min-height: 58px;
+  border: 0; border-radius: 17px;
+  color: #07101c;
+  background: linear-gradient(135deg, #79f9dd, #64d8ff 52%, #a590ff);
+  font: inherit; font-weight: 1000; letter-spacing: .08em;
+  box-shadow: 0 14px 38px rgba(91, 224, 255, .19), inset 0 1px 0 rgba(255,255,255,.75);
+  cursor: pointer;
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+}
+.primary-button:hover { filter: brightness(1.07); box-shadow: 0 17px 44px rgba(91,224,255,.27); }
+.primary-button:active { transform: translateY(2px) scale(.985); }
+.primary-button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.how-to {
+  display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center;
+  margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.08);
+  text-align: left; color: #b9c0db; font-size: 13px; line-height: 1.45;
+}
+.how-to strong { color: white; }
+.tap-orbit { width: 40px; height: 40px; border: 1px solid rgba(125,247,222,.45); border-radius: 50%; display:grid;place-items:center;box-shadow:0 0 24px rgba(125,247,222,.12); }
+.tap-orbit i { width: 12px; height: 12px; border-radius: 50%; background:#7df7de;box-shadow:0 0 16px #7df7de; animation:pulse 1.3s infinite ease-in-out; }
+@keyframes pulse { 0%,100%{transform:scale(.75);opacity:.65}50%{transform:scale(1.15);opacity:1} }
+
+.result-panel h2, .pause-panel h2 { margin: 2px 0 0; font-size: 40px; letter-spacing: -.04em; }
+.result-score { margin: 14px 0 4px; font-size: clamp(58px, 13vw, 84px); line-height: 1; font-weight: 1000; letter-spacing: -.06em; }
+.result-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 18px 0; }
+.result-grid strong { display:block;margin-top:5px;font-size:20px; }
+.record-line { min-height: 24px; margin: 12px 0 18px; color:#7df7de; font-weight:900; }
+.keyboard-hint { color:#7f88aa;font-size:12px;margin:12px 0 0; }
+
+.pause-screen { background: rgba(3,4,14,.72); backdrop-filter: blur(8px); }
+.pause-panel p:last-child { color:#b7bfd8;line-height:1.5;margin-bottom:0; }
+
+@media (max-height: 700px) {
+  .panel { padding: 22px; border-radius: 22px; }
+  .game-title { font-size: 60px; }
+  .tagline { margin: 16px auto 12px; }
+  .how-to { margin-top: 12px; padding-top: 12px; }
+}
+
+@media (min-width: 900px) and (max-height: 850px) {
+  .hero-panel { transform: scale(.88); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen, .primary-button, .loading-mark span, .tap-orbit i { animation: none !important; transition: none !important; }
+}

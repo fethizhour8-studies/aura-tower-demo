@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>Aura Tower</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="app" aria-label="Aura Tower game">
+    <canvas id="gameCanvas" tabindex="0" aria-label="Aura Tower gameplay canvas. Tap, click, Space, or Enter to place the moving block."></canvas>
+
+    <section id="loadingScreen" class="screen visible" aria-live="polite">
+      <div class="loading-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="eyebrow">AURA TOWER</p>
+      <h1>Charging the tower…</h1>
+    </section>
+
+    <section id="menuScreen" class="screen" aria-label="Aura Tower main menu">
+      <div class="panel hero-panel">
+        <div class="title-glow" aria-hidden="true"></div>
+        <p class="eyebrow">ONE TAP. PERFECT TIMING.</p>
+        <h1 class="game-title">AURA<br><span>TOWER</span></h1>
+        <p class="tagline">Stack higher. Chase perfects. Enter Aura Rush.</p>
+        <div class="best-row" aria-label="Best score statistics">
+          <div><span>BEST SCORE</span><strong id="menuBestScore">0</strong></div>
+          <div><span>BEST HEIGHT</span><strong id="menuBestHeight">0</strong></div>
+        </div>
+        <button id="playButton" class="primary-button" type="button">PLAY</button>
+        <div class="how-to">
+          <div class="tap-orbit" aria-hidden="true"><i></i></div>
+          <p><strong>Line it up.</strong> Tap, click, Space, or Enter to stack.<br>Perfect drops charge <strong>Aura Rush ×2</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameOverScreen" class="screen" aria-label="Run complete">
+      <div class="panel result-panel">
+        <p class="eyebrow" id="resultKicker">RUN COMPLETE</p>
+        <h2 id="resultTitle">SO CLOSE</h2>
+        <div class="result-score" id="resultScore">0</div>
+        <div class="result-grid">
+          <div><span>HEIGHT</span><strong id="resultHeight">0</strong></div>
+          <div><span>PERFECTS</span><strong id="resultPerfects">0</strong></div>
+          <div><span>BEST STREAK</span><strong id="resultStreak">0</strong></div>
+        </div>
+        <p class="record-line" id="recordLine" aria-live="polite"></p>
+        <button id="replayButton" class="primary-button" type="button">RUN IT BACK</button>
+        <p class="keyboard-hint">Space / Enter also restarts</p>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="screen pause-screen" aria-live="polite">
+      <div class="panel pause-panel">
+        <p class="eyebrow">AURA TOWER</p>
+        <h2>PAUSED</h2>
+        <p>Your run is safe. Return to YouTube to resume.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- YouTube Playables SDK MUST load before any game code. -->
+  <script src="https://www.youtube.com/game_api/v1"></script>
+  <script src="./sdk-bridge.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
